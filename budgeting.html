@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Budgeting | Financial Literacy Hub</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <header>
+        <nav class="navbar">
+            <div class="logo">💰 Financial Literacy Hub</div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="budgeting.html" class="active">Budgeting</a></li>
+                <li><a href="saving.html">Saving</a></li>
+                <li><a href="investing.html">Investing</a></li>
+                <li><a href="credit.html">Credit Management</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1>Budgeting</h1>
+        <p>Learn how to create and maintain a budget to take control of your finances.</p>
+    </section>
+
+    <!-- Content Section -->
+    <section class="content">
+        <h2>Why is Budgeting Important?</h2>
+        <p>
+            Budgeting helps you track income and expenses, reduce unnecessary spending,
+            and achieve your financial goals. It ensures that you are living within your means
+            and preparing for the future.
+        </p>
+
+        <h2>Steps to Create a Budget</h2>
+        <ol>
+            <li>Track your income and expenses.</li>
+            <li>Set financial goals (short-term and long-term).</li>
+            <li>Allocate money for essentials, savings, and leisure.</li>
+            <li>Review and adjust your budget regularly.</li>
+        </ol>
+
+        <h2>Budgeting Tips</h2>
+        <ul>
+            <li>Follow the <strong>50/30/20 rule</strong>: 50% needs, 30% wants, 20% savings.</li>
+            <li>Use apps or spreadsheets to monitor your spending.</li>
+            <li>Review bank statements to understand your spending habits.</li>
+        </ul>
+    </section>
+
+    <hr>
+
+    <!-- Budget Calculator Section -->
+    <section class="calculator">
+        <h2>💡 Try Our Budget Calculator</h2>
+        <p>Enter your income and expenses to see your monthly balance.</p>
+
+        <div class="calc-container">
+            <label>Monthly Income: </label>
+            <input type="number" id="income" placeholder="Enter income"><br><br>
+
+            <label>Housing Expense: </label>
+            <input type="number" id="housing" placeholder="Enter amount"><br><br>
+
+            <label>Food Expense: </label>
+            <input type="number" id="food" placeholder="Enter amount"><br><br>
+
+            <label>Transport Expense: </label>
+            <input type="number" id="transport" placeholder="Enter amount"><br><br>
+
+            <label>Other Expenses: </label>
+            <input type="number" id="other" placeholder="Enter amount"><br><br>
+
+            <button onclick="calculateBudget()">Calculate</button>
+        </div>
+
+        <div id="result" class="result-box"></div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2025 Financial Literacy Hub. All rights reserved.</p>
+    </footer>
+
+    <!-- JavaScript for Calculator -->
+    <script>
+        function calculateBudget() {
+            let income = parseFloat(document.getElementById("income").value) || 0;
+            let housing = parseFloat(document.getElementById("housing").value) || 0;
+            let food = parseFloat(document.getElementById("food").value) || 0;
+            let transport = parseFloat(document.getElementById("transport").value) || 0;
+            let other = parseFloat(document.getElementById("other").value) || 0;
+
+            let expenses = housing + food + transport + other;
+            let balance = income - expenses;
+
+            let message = "";
+            if (balance > 0) {
+                message = `✅ Great! You saved ₹${balance}`;
+            } else if (balance === 0) {
+                message = "⚠️ You're breaking even. Try to save something!";
+            } else {
+                message = `❌ Overspending! You are short by ₹${Math.abs(balance)}`;
+            }
+
+            document.getElementById("result").innerHTML = `
+                <h3>Results</h3>
+                <p>Total Income: ₹${income}</p>
+                <p>Total Expenses: ₹${expenses}</p>
+                <p><strong>Balance: ₹${balance}</strong></p>
+                <p>${message}</p>
+            `;
+        }
+    </script>
+</body>
+</html>
